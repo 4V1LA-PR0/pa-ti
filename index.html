@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Atrapa al gatito</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="sky" id="sky"></div>
+<div class="garden" id="garden"></div>
+<div class="shoot"></div>
+<main>
+  <!-- Pantalla de inicio -->
+  <section id="intro">
+    <h1>Atrapa al gatito</h1>
+    <p class="sub">Un jueguito hecho para ti ✨</p>
+    <button class="cta" id="play">Jugar</button>
+  </section>
+
+  <!-- Pantalla del juego -->
+  <section id="game" hidden>
+    <div class="bar">
+      <div class="stat"><b id="score">0</b><span>Puntos</span></div>
+      <div class="stat"><b id="time">30</b><span>Segundos</span></div>
+      <div class="stat"><b id="best">0</b><span>Récord</span></div>
+    </div>
+    <div class="field" id="field"></div>
+    <div class="msg" id="msg">¡Ya!</div>
+    <button class="cta" id="again" hidden>Jugar otra vez</button>
+  </section>
+</main>
+
+<!-- Botón de música -->
+<button class="musica-btn" id="musica-btn" type="button" aria-label="Silenciar o activar la música" hidden>🔊</button>
+
+<!-- Sobre y carta (aparecen al ganar) -->
+<div class="sobre-fondo" id="sobre-fondo" hidden>
+  <div class="sobre-zona" id="sobre-zona">
+    <button class="sobre" id="sobre" type="button" aria-label="Abrir el sobre">
+      <span class="sobre-cuerpo"></span>
+      <span class="sobre-carta"></span>
+      <span class="sobre-frente"></span>
+      <span class="sobre-solapa"></span>
+      <span class="sello">♥</span>
+    </button>
+    <p class="sobre-texto">Toca el sobre para abrirlo 💌</p>
+  </div>
+  <div class="carta-grande" id="carta" hidden>
+    <h2 id="carta-titulo"></h2>
+    <p id="carta-texto"></p>
+    <div class="carta-pag" id="carta-pag"></div>
+    <div class="carta-botones">
+      <button class="cta cta-suave" id="atras" type="button" hidden>← Atrás</button>
+      <button class="cta" id="siguiente" type="button">Siguiente →</button>
+      <button class="cta" id="otra" type="button" hidden>Jugar otra vez</button>
+    </div>
+  </div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>

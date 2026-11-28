@@ -1,0 +1,190 @@
+:root{--ink:#f6f1ff;--grass:#2f6b3a;--soil:#1c1208;--hole:#0b0603;--mole:#a8714a;--belly:#e3c19c;--accent:#ff7ab0;--card:rgba(255,255,255,.12);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;color:var(--ink);font-family:"Trebuchet MS",system-ui,sans-serif;display:flex;justify-content:center;padding:16px;
+background:linear-gradient(180deg,#070b2b 0%,#1c1858 55%,#3b2470 100%);background-attachment:fixed;overflow-x:hidden}
+main{position:relative;z-index:2;width:100%;max-width:460px;text-align:center}
+h1{font-size:2.2rem;margin:8px 0 4px;letter-spacing:.5px;text-shadow:0 0 18px rgba(255,220,250,.5)}
+p.sub{margin:0 0 14px;opacity:.9}
+
+/* Cielo nocturno */
+.sky{position:fixed;inset:0;z-index:0;pointer-events:none}
+.star{position:absolute;background:#fff;border-radius:50%;opacity:.3;animation:twinkle 3s ease-in-out infinite}
+@keyframes twinkle{50%{opacity:1;transform:scale(1.5)}}
+/* Luna (tu imagen). Cambia --luna-tam para hacerla más grande o pequeña */
+.moon{--luna-tam:90px;position:fixed;top:calc(20px + env(safe-area-inset-top,0px));right:20px;width:var(--luna-tam);height:var(--luna-tam);object-fit:cover;border-radius:50%;z-index:1;pointer-events:none;box-shadow:0 0 30px 8px rgba(255,246,214,.4)}
+
+/* Pantalla de inicio */
+#intro{padding-top:22vh}
+#intro .cta{font-size:1.6rem;padding:16px 48px;margin-top:10px;box-shadow:0 0 24px rgba(255,122,176,.6)}
+
+/* Marcador */
+.bar{display:flex;gap:10px;justify-content:space-between;margin:34px 0 14px}
+.stat{flex:1;background:var(--card);backdrop-filter:blur(4px);border-radius:14px;padding:8px 6px}
+.stat b{display:block;font-size:1.6rem;line-height:1.1}
+.stat span{font-size:.85rem;opacity:.8}
+
+/* Tablero y agujeros */
+.field{background:var(--grass);border-radius:22px;padding:16px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;touch-action:manipulation;box-shadow:0 8px 30px rgba(0,0,0,.4)}
+.hole{position:relative;aspect-ratio:1;border:0;padding:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.hole:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:50%}
+.pit{position:absolute;left:5%;right:5%;bottom:6%;height:34%;background:var(--hole);border-radius:50%;box-shadow:0 5px 0 var(--soil)}
+.clip{position:absolute;left:5%;right:5%;top:0;bottom:20%;overflow:hidden;border-radius:0 0 50% 50%/0 0 40% 40%}
+
+/* Topo */
+.mole{position:absolute;left:14%;right:14%;bottom:-100%;height:92%;background:var(--mole);border-radius:50% 50% 38% 38%;transition:bottom .13s ease-out}
+.hole.up .mole{bottom:-4%}
+.mole::before,.mole::after{content:"";position:absolute;top:30%;width:11%;height:11%;background:#fff;border-radius:50%;box-shadow:inset 0 -3px 0 #111}
+.mole::before{left:28%}
+.mole::after{right:28%}
+.nose{position:absolute;left:50%;top:48%;width:20%;height:14%;background:#e9899b;border-radius:50%;transform:translateX(-50%)}
+.belly{position:absolute;left:25%;right:25%;bottom:0;height:30%;background:var(--belly);border-radius:50% 50% 0 0}
+
+/* Topo golpeado */
+.hole.hit .mole{background:#b9503a;transform:scaleY(.82);transform-origin:bottom}
+.hole.hit .mole::before,.hole.hit .mole::after{background:none;box-shadow:none;content:"×";color:#111;font-size:1.3rem;line-height:1;top:26%;text-align:center}
+.pop{position:absolute;left:50%;top:6%;font-weight:700;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.35);pointer-events:none;animation:rise .6s forwards}
+@keyframes rise{to{transform:translateY(-26px);opacity:0}}
+
+/* Botón y mensajes */
+.cta{margin-top:16px;font:inherit;font-size:1.2rem;font-weight:600;background:var(--accent);color:#fff;border:0;border-radius:14px;padding:12px 28px;cursor:pointer}
+.cta:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.msg{min-height:1.5em;margin-top:12px;font-weight:600}
+
+@media (prefers-reduced-motion:reduce){.mole{transition:none}.pop{animation-duration:.01s}.star{animation:none;opacity:.8}}
+
+/* Colinas y flores moradas (como en la foto) */
+.garden{position:fixed;left:0;right:0;bottom:0;height:260px;z-index:1;pointer-events:none;overflow:hidden}
+.hill{position:absolute;bottom:-60px;left:-25%;width:150%;height:150px;background:#080b24;border-radius:50% 50% 0 0/100% 100% 0 0}
+.flower{position:absolute;bottom:0;width:0;transform-origin:50% 100%;animation:sway 5s ease-in-out infinite}
+@keyframes sway{50%{transform:rotate(var(--lean))}}
+.stem{position:absolute;bottom:0;left:-1px;width:2px;background:linear-gradient(#27405a,#0f1a2b);border-radius:2px}
+.bloom{position:absolute;left:calc(var(--s) / -2);width:var(--s);height:var(--s);filter:drop-shadow(0 0 7px rgba(205,160,255,.65))}
+.petal{position:absolute;left:30%;top:0;width:40%;height:50%;transform-origin:50% 100%;border-radius:50% 50% 45% 45%;background:linear-gradient(#f0dcff,#b88be0)}
+.core{position:absolute;left:38%;top:38%;width:24%;height:24%;border-radius:50%;background:#ffd84a;box-shadow:0 0 6px #ffd84a}
+@media (prefers-reduced-motion:reduce){.flower{animation:none}}
+
+/* ===== ESTILO "NOCHE LILA" (prueba) ===== */
+:root{--grass:#4a8f6a}
+body{background:linear-gradient(180deg,#6a82f2 0%,#8f8df0 50%,#c79af5 100%);background-attachment:fixed}
+.star{opacity:.5}
+.spark{background:none;border-radius:0;color:#fff;line-height:1;text-shadow:0 0 6px #fff}
+
+/* Luna creciente brillante */
+.moon{width:100px;height:100px;object-fit:unset;border-radius:50%;background:none;top:calc(26px + env(safe-area-inset-top,0px));right:34px;
+box-shadow:-24px 12px 0 0 #fff;filter:drop-shadow(0 0 14px rgba(255,255,255,.9)) drop-shadow(0 0 30px rgba(255,255,255,.5))}
+
+/* Colina redonda y arbustos oscuros */
+.hill{height:300px;bottom:-170px;left:-35%;width:170%;background:linear-gradient(#6f68e6,#4b46c2)}
+.bush{position:absolute;bottom:-34px;width:90px;height:90px;border-radius:50%;background:#15124a}
+.bush.l{left:-26px;box-shadow:70px 18px 0 -4px #15124a,26px -34px 0 -8px #15124a}
+.bush.r{right:-26px;box-shadow:-70px 18px 0 -4px #15124a,-26px -34px 0 -8px #15124a}
+
+
+/* ===== Más oscuro y bonito ===== */
+:root{--grass:#2f6b55}
+body{background:radial-gradient(circle at 82% 10%,rgba(255,255,255,.16),transparent 38%),linear-gradient(180deg,#121a55 0%,#2c2a85 52%,#6b3f9f 100%);background-attachment:fixed}
+.star{opacity:.6}
+.hill{background:linear-gradient(#4a42b0,#26226f)}
+.bush{background:#0c0a33}
+.bush.l{box-shadow:70px 18px 0 -4px #0c0a33,26px -34px 0 -8px #0c0a33}
+.bush.r{box-shadow:-70px 18px 0 -4px #0c0a33,-26px -34px 0 -8px #0c0a33}
+.field{box-shadow:0 8px 30px rgba(0,0,10,.5),0 0 40px rgba(170,140,255,.25)}
+
+/* Estrella fugaz */
+.shoot{position:fixed;top:12%;left:-10%;width:90px;height:2px;background:linear-gradient(90deg,transparent,#fff);opacity:0;z-index:1;pointer-events:none;animation:shoot 9s linear infinite}
+@keyframes shoot{0%{transform:translate(0,0) rotate(20deg);opacity:0}3%{opacity:1}12%{transform:translate(70vw,26vh) rotate(20deg);opacity:0}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.shoot{display:none}}
+
+/* Espacio para tu imagen (en el centro, lejos de las flores) */
+#intro{padding-top:12vh}
+.pareja-img{display:block;margin:6px auto 14px;width:min(240px,70%);max-height:34vh;object-fit:cover;border-radius:22px;box-shadow:0 0 30px rgba(190,160,255,.55)}
+
+/* ===== GATITOS (reemplazan a los topos) ===== */
+.mole{background:#efe6ff}
+.hole:nth-child(3n+2) .mole{background:#ffd9b8}
+.hole:nth-child(3n) .mole{background:#c9cde8}
+.belly{display:none}
+.ear{position:absolute;top:-5%;width:30%;height:30%;background:inherit;border-radius:8px}
+.ear.l{left:7%;transform:rotate(45deg) skew(8deg,8deg)}
+.ear.r{right:7%;transform:rotate(45deg) skew(-8deg,-8deg)}
+.mole::before,.mole::after{top:38%;width:12%;height:15%;background:#2a2150;box-shadow:none;border-radius:50%}
+.mole::before{left:26%}
+.mole::after{right:26%}
+.nose{top:54%;width:16%;height:11%;background:#ff8fb3}
+.nose::before,.nose::after{content:"";position:absolute;top:10%;width:200%;height:2px;background:#2a2150;border-radius:2px;box-shadow:0 7px 0 #2a2150}
+.nose::before{right:130%}
+.nose::after{left:130%}
+
+/* Gatito atrapado: ojitos felices */
+.hole.hit .mole{background:#ffd6ee;transform:none}
+.hole.hit .mole::before,.hole.hit .mole::after{content:"^";background:none;color:#2a2150;font-weight:700;font-size:1.4rem;line-height:1;top:32%;width:auto;height:auto;text-align:center}
+.hole.hit .mole::before{left:24%}
+.hole.hit .mole::after{right:24%}
+
+/* ===== IMÁGENES PROPIAS DE LOS GATITOS ===== */
+.gato{display:none;position:absolute;left:0;bottom:0;width:100%;height:100%;object-fit:contain;object-position:bottom;pointer-events:none;user-select:none;-webkit-user-drag:none}
+.img-gato .mole{background:none!important;left:4%;right:4%;border-radius:0;transform:none!important}
+.img-gato .ear,.img-gato .nose{display:none}
+.img-gato .mole::before,.img-gato .mole::after{display:none!important}
+.img-gato .g-up{display:block}
+.img-gato .hole.hit .g-up{filter:hue-rotate(300deg) brightness(1.1)}
+.img-golpe .hole.hit .g-up{display:none}
+.img-golpe .hole.hit .g-hit{display:block}
+
+/* ===== TUS TULIPANES CON BRILLO ===== */
+.tulipan{position:absolute;bottom:-6px;width:auto;transform-origin:50% 100%;pointer-events:none;user-select:none;-webkit-user-drag:none;
+animation:sway 5s ease-in-out infinite,brillo 3s ease-in-out infinite;
+filter:drop-shadow(0 0 6px rgba(215,170,255,.8)) drop-shadow(0 0 14px rgba(190,140,255,.5))}
+@keyframes brillo{
+0%,100%{filter:drop-shadow(0 0 5px rgba(215,170,255,.7)) drop-shadow(0 0 12px rgba(190,140,255,.45))}
+50%{filter:drop-shadow(0 0 9px rgba(240,205,255,1)) drop-shadow(0 0 26px rgba(200,150,255,.85))}}
+@media (prefers-reduced-motion:reduce){.tulipan{animation:none}}
+
+/* ===== SIN FONDO PROPIO: tu imagen se pone con IMG_FONDO en script.js ===== */
+body{background:#10143f 75% center/cover no-repeat fixed;image-rendering:pixelated;image-rendering:-moz-crisp-edges;image-rendering:crisp-edges;image-rendering:pixelated}
+
+/* Imagen de los gatitos sin marco ni brillo */
+.pareja-img{border-radius:0;box-shadow:none;background:none;object-fit:contain}
+
+/* Inicio sin imagen de gatitos: título y botón más centrados */
+#intro{padding-top:26vh}
+
+/* ===== BOTÓN DE MÚSICA ===== */
+.musica-btn{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));right:12px;z-index:15;width:44px;height:44px;border-radius:50%;border:0;font-size:1.3rem;cursor:pointer;background:rgba(255,255,255,.18);color:#fff;backdrop-filter:blur(4px)}
+.musica-btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
+
+/* ===== SOBRE Y CARTA ===== */
+.sobre-fondo{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(5,5,30,.78);backdrop-filter:blur(3px)}
+.sobre-zona{text-align:center}
+.sobre{position:relative;width:250px;height:165px;border:0;padding:0;background:none;cursor:pointer;animation:bota 1.6s ease-in-out infinite;filter:drop-shadow(0 0 18px rgba(200,160,255,.8))}
+.sobre:focus-visible{outline:3px solid #fff;outline-offset:6px}
+@keyframes bota{50%{transform:translateY(-8px) rotate(-1.5deg)}}
+.sobre.abierto{animation:none}
+.sobre span{position:absolute;display:block}
+.sobre-cuerpo{inset:0;background:#cdb4fa;border-radius:8px}
+.sobre-carta{left:12px;right:12px;top:12px;height:135px;background:#fffaf0;border-radius:6px;transition:transform .9s ease;z-index:1}
+.sobre.abierto .sobre-carta{transform:translateY(-70px)}
+.sobre-frente{inset:0;background:#b99af0;clip-path:polygon(0 100%,0 0,50% 58%,100% 0,100% 100%);border-radius:8px;z-index:2}
+.sobre-solapa{inset:0;background:#a584e8;clip-path:polygon(0 0,100% 0,50% 58%);transform-origin:50% 0;transition:transform .6s ease;z-index:3}
+.sobre.abierto .sobre-solapa{transform:rotateX(180deg);z-index:0}
+.sello{left:50%;top:48%;width:34px;height:34px;margin:-6px 0 0 -17px;border-radius:50%;background:#ff7ab0;color:#fff;font-size:1.1rem;line-height:34px;text-align:center;z-index:4;transition:opacity .3s}
+.sobre.abierto .sello{opacity:0}
+.sobre-texto{margin:26px 0 0;font-weight:600;color:#fff;text-shadow:0 0 12px rgba(0,0,0,.6)}
+.carta-grande{width:min(88vw,360px);max-height:86vh;overflow:auto;background:#fffaf0;color:#3a2a55;border-radius:18px;padding:26px 22px;text-align:center;box-shadow:0 0 40px rgba(200,160,255,.7);animation:aparece .7s ease both}
+@keyframes aparece{from{opacity:0;transform:translateY(40px) scale(.85)}to{opacity:1;transform:none}}
+.carta-grande h2{margin:0 0 12px;font-size:1.6rem}
+.carta-grande p{margin:0 0 6px;white-space:pre-line;line-height:1.5;font-size:1.1rem}
+@media (prefers-reduced-motion:reduce){.sobre{animation:none}.carta-grande{animation:none}.sobre-carta,.sobre-solapa{transition:none}}
+
+/* ===== CARTA EN PÁGINAS ===== */
+.carta-grande{width:min(92vw,420px)}
+.carta-grande p{font-size:1rem;line-height:1.5;text-align:left}
+.carta-grande p.cambia{animation:cambia .45s ease both}
+@keyframes cambia{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
+.carta-pag{margin-top:10px;font-size:.85rem;opacity:.65}
+.carta-botones{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.carta-botones .cta{margin-top:0;font-size:1rem;padding:10px 22px}
+.cta-suave{background:#b9a6e8;color:#2a2150}
+@media (prefers-reduced-motion:reduce){.carta-grande p.cambia{animation:none}}
