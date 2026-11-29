@@ -188,3 +188,17 @@ body{background:#10143f 75% center/cover no-repeat fixed;image-rendering:pixelat
 .carta-botones .cta{margin-top:0;font-size:1rem;padding:10px 22px}
 .cta-suave{background:#b9a6e8;color:#2a2150}
 @media (prefers-reduced-motion:reduce){.carta-grande p.cambia{animation:none}}
+
+/* ===== GATITO ASOMÁNDOSE ===== */
+.asoma{--dir:-1;position:fixed;left:0;top:60%;z-index:3;pointer-events:none;animation:asoma 8s ease-in-out infinite;filter:drop-shadow(0 0 10px rgba(200,160,255,.55))}
+.asoma.der{left:auto;right:0;--dir:1}
+@keyframes asoma{
+0%,8%{transform:translateX(calc(var(--dir) * 100%))}
+20%,72%{transform:translateX(calc(var(--dir) * 14%))}
+84%,100%{transform:translateX(calc(var(--dir) * 100%))}}
+.asoma-img{display:none;height:110px;width:auto}
+.asoma.con-img .asoma-img{display:block}
+
+/* Si pones ASOMA_SE_ESCONDE = false en script.js, se queda quieto asomado */
+.asoma.fijo{animation:none;transform:translateX(calc(var(--dir) * 14%))}
+@media (prefers-reduced-motion:reduce){.asoma{animation:none;transform:translateX(calc(var(--dir) * 14%))}}

@@ -7,6 +7,9 @@ var IMG_FLOR = 'tulipan.png';               // tu primera flor (se repite varias
 var CANTIDAD_FLORES = 10;                   // cuántas salen de la primera flor
 var IMG_FLOR2 = 'flor2.png';                // tu segunda flor
 var CANTIDAD_FLORES2 = 8;                   // cuántas salen de la segunda flor
+var IMG_ASOMA = ['Hello Kitty.gif', 'oscal.gif'];   // tu gatito que se asoma (usa el primero que encuentre: gif o png)
+var ASOMA_SE_ESCONDE = true;                // true = entra y sale; false = se queda quieto asomado
+var ASOMA_LADO = 'izquierda';               // por qué lado se asoma: 'izquierda' o 'derecha'
 // (si no encuentra las imágenes, usa los gatitos dibujados con CSS)
 
 // ====== MÚSICA, META Y MENSAJE ======
@@ -250,9 +253,25 @@ var MENSAJE_PAGINAS = [               // tu mensaje en páginas (usa \n para sal
   });
   btnOtra.addEventListener('click', function () { startGame(); });
 
+  // ----- Gatito que se asoma (solo en la pantalla de inicio) -----
+  var asoma = document.getElementById('asoma');
+  if (ASOMA_LADO === 'derecha') asoma.classList.add('der');
+  if (!ASOMA_SE_ESCONDE) asoma.classList.add('fijo');
+  (function probar(i) {                     // prueba cada nombre hasta que uno exista
+    if (i >= IMG_ASOMA.length) return;
+    var t = new Image();
+    t.onload = function () {
+      document.getElementById('asoma-img').src = IMG_ASOMA[i];
+      asoma.classList.add('con-img');
+    };
+    t.onerror = function () { probar(i + 1); };
+    t.src = IMG_ASOMA[i];
+  })(0);
+
   // Botón "Jugar" de la pantalla de inicio
   playBtn.addEventListener('click', function () {
     intro.hidden = true;
+    asoma.hidden = true;
     iniciarMusica();
     game.hidden = false;
     startGame();
